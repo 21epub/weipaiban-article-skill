@@ -33,7 +33,7 @@
 - 根必须是普通 `<section>`。技能自己写根。
 - 一个节拍一块 richtext；画布、图文 SVG、轮播、横向滑动或点击交互插在相关节拍旁，不要把整节改成画布。图文 SVG / 轮播 / 横向滑动的图注仍用下一块 richtext。
 - `<svg data-type="clickPopup">` 按 [click-popup.md](components/click-popup.md) 写，不要当成辅助画布。
-- 块间距写在块内 padding/margin（根 autoLayout spacing 为 0）。
+- 富文本块间距写在块内 padding/margin（根 autoLayout spacing 为 0）。支持[原生内边距](components/section-border.md#普通-section-的内边距)的转换器可在普通 section 上用 `style="padding:0 10px;"` 给一组组件留出左右间距。
 - 原生边框和 columns 只在已部署新转换器时使用，否则读 [兼容写法](layout-combinations.md)。分栏格子允许直接放成对闭合的 `<image>`。分栏内每个辅助行列也计入元素数。
 - 除上述分栏图片外，画布里的 `text` / `rect` / `image` / `foreignObject` / `g` **必须在 `<svg>` 内**，直接放进 section 会 400。
 - 整段 ≤ 512KB、元素 ≤ 300（画布内每个子元素都计数）。

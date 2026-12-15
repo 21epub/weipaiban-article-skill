@@ -27,3 +27,15 @@
 ```
 
 未确认服务支持时，单卡将背景、圆角与 border:1px dashed #1E5C56 写在上述 richText 内层 section 的 style，去掉原生外框。多块组合拆回相邻的原有流式块，保留交互和图注。示例见 [活动卡](../../examples/border-card.html)。
+
+
+## 章节正文与交互共框
+
+把标题放在框外。外层普通 section 用 `style="padding:0 10px;"` 负责左右留白，里面再用带原生边框的普通 section 包住正文 richText、横向滑图外壳或普通 SVG、图注 richText。滑动层仍只放一块宽画布。不要把交互嵌入 richText。见[活力橙的留白与宽度计算](../../themes/theme-vibrant-orange.md#章节容器)和[完整示例](../../examples/vibrant-orange.html)。
+
+
+## 普通 section 的内边距
+
+仅在已部署内边距解析的转换器使用。普通流式 section（含根）支持内联 `padding`、`padding-top/right/bottom/left`，以及 `data-padding` 和对应的四个单侧属性。取非负像素数，可带 px。简写按 CSS 的 1–4 值规则展开。内联样式按声明顺序应用，随后依次应用 data-padding 和单侧 data 属性。不要把百分比、em 或 calc() 传给此接口。
+
+普通 section 的内边距与边框分别计入内容尺寸。不要用同色或透明边框模拟内边距。columns、交互外壳与 richText 标签本身不使用这组属性。需要包住它们时把内边距写在外层普通 section，富文本内部的 CSS 不受影响。

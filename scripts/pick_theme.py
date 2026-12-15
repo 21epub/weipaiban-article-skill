@@ -520,8 +520,33 @@ THEMES = [
         "lightingHint": "冷色柔光，界面原色直出，不加暖色滤镜",
         "related": ["blue-marker", "editorial-serif"],
     },
+    {
+        "id": "vibrant-orange",
+        "name": "活力橙",
+        "primary": "#F7623A",
+        "accent": "#FFDA68",
+        "canvas": "#FFFAF2",
+        "text": "#403A36",
+        "grammars": ["章节流", "叙事流"],
+        "categories": [
+            "运动会", "校运会", "体育", "田径", "球赛", "篮球联赛", "足球联赛",
+            "马拉松", "趣味赛", "团建", "亲子闯关", "技能大赛", "创意竞赛", "成果展示",
+        ],
+        "keywords": [
+            "运动会", "校运会", "田径", "接力", "跑道", "体育节", "球赛", "马拉松",
+            "篮球联赛", "足球联赛", "趣味赛", "团建", "亲子闯关", "技能大赛",
+            "创意竞赛", "成果展示", "橘子跑道", "orange-track",
+        ],
+        "avoid": ["财经", "科技", "政务"],
+        "oneLiner": "居中橙底白字、流星装饰与章节细红框",
+        "family": "trend",
+        "styleAnchor": "活动现场抓拍，突出人物动作、团队互动和成果细节，橘红与明黄点缀",
+        "lightingHint": "户外用晴日侧光，室内选人物和作品清晰的明亮画面",
+        "related": ["campus-board", "red-marker"],
+    },
 ]
 
+THEME_ALIASES = {"orange-track": "vibrant-orange"}
 THEME_IDS = [t["id"] for t in THEMES]
 THEME_BY_ID = {t["id"]: t for t in THEMES}
 GRAMMARS = ["叙事流", "章节流", "卡片流", "对照流"]
@@ -863,6 +888,7 @@ def main() -> int:
         print(f"错误：--grammar「{args.grammar}」不在合法语法清单内", file=sys.stderr)
         print(f"合法值：{', '.join(GRAMMARS)}", file=sys.stderr)
         return 2
+    args.theme = THEME_ALIASES.get(args.theme, args.theme)
     if args.theme and args.theme not in THEME_IDS:
         print(f"错误：--theme「{args.theme}」不在合法主题清单内", file=sys.stderr)
         print(f"合法值：{', '.join(THEME_IDS)}", file=sys.stderr)
@@ -870,7 +896,7 @@ def main() -> int:
 
     history = [] if args.no_history else load_history(args.history_file)
     recent_themes = [
-        record["themeId"]
+        THEME_ALIASES.get(record["themeId"], record["themeId"])
         for record in history
         if isinstance(record.get("themeId"), str)
     ]
