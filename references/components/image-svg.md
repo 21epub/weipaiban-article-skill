@@ -2,7 +2,7 @@
 
 流式层上的一块 **390 宽画布**，用来在章节里**替代** richtext `<img>`。仍是普通 `<svg>`（不要写 `data-type`），入库后是 `frame`。内部：主体图 + 几何留白 + 点题短文案 + 装饰贴纸（可微动效）。
 
-矮入场 / 金句点缀仍走 [svg.md](svg.md)。3 张以上同框连看走 [slideshow.md](slideshow.md)。色与圆角只来自当前主题，见 [visual-system.md](../visual-system.md)。
+矮入场 / 金句点缀仍走 [svg.md](svg.md)。3 张以上在同一位置逐张播放走 [slideshow.md](slideshow.md)。色与圆角只来自当前主题，见 [visual-system.md](../visual-system.md)。
 
 一篇最多 **7** 块，可以每节都上。没有合适的节拍就不用。同一节不要既 `<img>` 又图文 SVG。不要放 08 / 09 / AI 声明。
 
@@ -211,7 +211,8 @@
 | --- | --- |
 | 普通一图一意、无装饰 | richtext `<img>`，见 [richtext.md](richtext.md) |
 | 章节主图要插画感 / 贴纸 / 点题字 | **本组件** |
-| 3 张以上同框连看 | [slideshow.md](slideshow.md) |
+| 多图同时展示，比较构图或细节 | [静态分栏](columns.md) |
+| 3 张以上在同一位置逐张播放 | [slideshow.md](slideshow.md) |
 | 左右滑一条自由画布 | [horizontal-scroll.md](horizontal-scroll.md) |
 | 矮入场、图上压一句、轻点揭示 | [svg.md](svg.md) + 动画组 |
 | 两面互切 | [click-switch.md](click-switch.md) |

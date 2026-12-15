@@ -6,6 +6,12 @@
 
 入口与工作流见 [SKILL.md](SKILL.md)。
 
+## 1.5 流式布局
+
+新增 [描边组合](references/components/section-border.md) 和 [18 种分栏](references/components/columns.md)，可在编辑器继续调整。先部署支持新方言的服务端，再启用原生写法。旧服务或版本未知时继续用 [富文本兼容方案](references/layout-combinations.md)。1.4 的 21 套主题、四种文章语法、素材流程、交互和发布接口均保留。
+
+示例见 [杂志组合](examples/magazine-flow.html) 和 [新旧组件混排](examples/mixed-layout.html)。混排示例复用原交互示例的占位图，用来检查组件共存。正式排版时按素材清单替换。
+
 ## 获取密钥
 
 取素材、上传图片和发布作品都要读取环境变量 `WEIPAIBAN_API_KEY`。

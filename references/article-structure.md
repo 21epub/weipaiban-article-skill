@@ -6,7 +6,9 @@
 
 - **阅读**（长段、图+图注、清单、卡片）→ `<section data-type="richText">`
 - **章节插画配图**（主图 + 贴纸 + 点题短文案）→ 一篇最多 7 块图文 SVG，可以每节都上，替代该节 `<img>`，见 [image-svg.md](components/image-svg.md)
-- **图集**（3 张以上同框连看）→ `<section data-type="slideshow">`，可重复，插在 01 / 04 / 06，见 [slideshow.md](components/slideshow.md)
+- **成组阅读** → 主题允许时用普通 section 包相邻流式块，按需加统一边框。
+- **多图同时比较** → 一张主图可换一组 [分栏](components/columns.md)，配一块独立图注。需要按顺序逐张看才用轮播。[组合与兼容写法](layout-combinations.md)。
+- **图集**（3 张以上在同一位置逐张播放）→ `<section data-type="slideshow">`，可重复，插在 01 / 04 / 06，见 [slideshow.md](components/slideshow.md)
 - **横向滑动**（左右滑一条自由画布）→ 横向滑动外壳，可重复，插在 01 / 04，见 [horizontal-scroll.md](components/horizontal-scroll.md)
 - **点缀动效 / 叠层**（入场、图上压一句、轻点揭示）→ 在该拍旁插一块矮 `<svg>`，见 [svg.md](components/svg.md)
 - **点击切换 / 点击弹窗** → 两面互切用 [click-switch.md](components/click-switch.md)；图上多热点用 [click-popup.md](components/click-popup.md)。两类都可以重复，也可以出现在同一篇
@@ -33,7 +35,7 @@
 | 01 版首 | 必做 | 品牌/栏目、阅读预期（字数/时长/期数）。一般一屏内 |
 | 02 钩子 | 必做 | 3 秒内给出「这和我有什么关系」 |
 | 03 导读 | 长文或活动 | 3–5 条目录或权益预告 |
-| 04 章节循环 | 主体 | 3–7 节。一节一个小标题、短段、至多一图（可升级为图文 SVG）、可选卡片小结 |
+| 04 章节循环 | 主体 | 3–7 节。一节一个小标题、短段、至多一组主视觉（单图、图文 SVG 或一组分栏）、可选卡片小结 |
 | 05 主交互 | 有对照/揭晓或多热点时 | `clickSwitch`（两层 svg）或 `clickPopup`（底图 + 每块 2–4 组热点）。同一篇可以多块，两类也可以都有。没有理由整段省略 |
 | 06 沉淀 | 有可收藏物 | 清单 / 对照表 / 一图看懂 / 日历 |
 | 07 转化 | 活动 | 规则 · 权益 · 报名路径 · 时间地点 |

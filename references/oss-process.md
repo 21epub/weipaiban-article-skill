@@ -3,6 +3,8 @@
 上传到 `svg-cdn.creatby.com` 之后，用 `x-oss-process` 按占位框裁切，并把长边压到 1080。
 **不要手写 process 字符串**，跑 `$SKILL_DIR/scripts/build_oss_src.py`（`SKILL_DIR` 见本技能 SKILL.md）。
 
+分栏的 target-w / target-h 按 [格子尺寸](components/columns.md) 逐格计算，扣除间距和边框，勿为整组套同一个裁切比例。
+
 ## 命令
 
 ```bash

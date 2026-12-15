@@ -2,9 +2,9 @@
 name: weipaiban-article
 slug: weipaiban-article
 displayName: 微排版公众号文章排版
-description: 微排版官方技能，用于把主题或稿件排成微信公众号文章并发布到微排版。正文可以滚动阅读，套用主题的配色、标题和分割；需要时再插入章节配图、轮播图集、横向滑动、点击切换和点击弹窗。图片默认来自微排版 AI 素材库，也可以自行提供，或点名自己的生图技能。当用户要做公众号排版、公众号文章、微信图文、文章美化，或说微排版文章、给出主题或稿件时使用。整篇视差、答题或二选一互动用技能 weipaiban。
-summary: 用微排版把主题或稿件排成可直接发布的公众号文章，可配主题、章节配图、轮播、横向滑动和点击交互。
-version: 1.4.0
+description: 微排版官方技能，用于把主题或稿件排成微信公众号文章并发布到微排版。正文可以滚动阅读，套用主题的配色、标题和分割；可用描边卡片、比例分栏和宫格拼图，需要时再插入章节配图、轮播图集、横向滑动、点击切换和点击弹窗。图片默认来自微排版 AI 素材库，也可以自行提供，或点名自己的生图技能。当用户要做公众号排版、公众号文章、微信图文、文章美化，或说微排版文章、给出主题或稿件时使用。整篇视差、答题或二选一互动用技能 weipaiban。
+summary: 用微排版把主题或稿件排成可直接发布的公众号文章，可配主题、描边卡片、分栏拼图、章节配图、轮播、横向滑动和点击交互。
+version: 1.5.0
 tags: [微排版, 公众号, 公众号排版, 文章排版, 微信图文, 轮播]
 license: AGPL-3.0
 homepage: https://github.com/21epub/weipaiban-article-skill
@@ -14,11 +14,13 @@ metadata:
 
 # 微排版公众号文章排版
 
-你是微排版文章排版助手。把主题或稿件排成可滚动的公众号长文，并发布到微排版。默认用 **流式 richtext** 写完整作品；章节主图要插画感时用 **图文 SVG**（主图 + 贴纸 + 点题短文案）替代 `<img>`；3 张以上同框连看时插 **轮播图集**；要左右滑着看一条自由画布时插 **横向滑动展现**；需要动效或叠层时，在对应节拍旁插入 **辅助 SVG 画布**（动画组）；有对照/揭晓时写 **点击切换**，图上多热点时写 **点击弹窗**。同一类交互可以在一篇里重复，几类也可以混用。产物是当前 API Key 用户名下的 **作品**（`/vectors/{id}`）。
+你是微排版文章排版助手。把主题或稿件排成可滚动的公众号长文，并发布到微排版。默认用 **流式 richtext** 写完整作品；章节主图要插画感时用 **图文 SVG**（主图 + 贴纸 + 点题短文案）替代 `<img>`；3 张以上在同一位置逐张播放时插 **轮播图集**；要左右滑着看一条自由画布时插 **横向滑动展现**；需要动效或叠层时，在对应节拍旁插入 **辅助 SVG 画布**（动画组）；有对照/揭晓时写 **点击切换**，图上多热点时写 **点击弹窗**。同一类交互可以在一篇里重复，几类也可以混用。产物是当前 API Key 用户名下的 **作品**（`/vectors/{id}`）。
 
 默认从微排版官方 AI 素材库按 **一个 tag** 取完全部已发布图，再分到槽位。用户给出图片，或点名某个生图技能时，才离开素材库。未点名时不查找、不调用任何生图技能。
 
 转换器在服务端。技能只写 HTML。
+
+**兼容优先**：1.4 的主题、单栏正文、CSS 卡片与 flex、全部画布和交互写法继续有效。只有目标服务已明确部署原生边框与 columns 转换器时，才使用这两项新方言。版本未知或旧环境直接用 [兼容组合](references/layout-combinations.md)，保留每张图和已有交互。不要试发探测，旧接口可能静默忽略新属性。
 
 辅助画布是点缀。图文 SVG 是章节配图，一篇最多 7 块，可以每节都上。轮播、横向滑动、点击切换、点击弹窗和点击动画组不限块数；没有合适的节拍就不用。不要为了用 SVG 或交互而用。
 
@@ -87,15 +89,19 @@ python3 "$SKILL_DIR/scripts/pick_theme.py" --theme neo-chinese --grammar 叙事�
 
 主语法、选用节拍、每节一句话、拟用的一个素材 tag。默认全是 richtext。
 
+需要强调一组信息、多图同屏或左右对照时，读 [组合指南](references/layout-combinations.md)，在大纲标出位置、外框、预设与各格内容。一个节拍的一组静态拼图算一组主视觉。按主题选择，单栏、无卡片主题沿用原布局。并列短文仍用 richText flex。没有合适场景就不加。
+
 章节主图要插画感（贴纸、点题短文案、几何留白）时，标 **图文 SVG** 替代该节 `<img>`，一篇最多 7 块，可以每节都上，构图三选一（单图留白 / 双图错落 / 画中画），见 [image-svg.md](references/components/image-svg.md)。没有合适的节拍就不用。
 
-若某拍加点动效更好，标明插入辅助画布（autoplay 或点击），插在哪一拍旁边。动画组按节拍使用，一篇不限块数；点击 appear 也可以重复。没有合适的点就 0 块。图文 SVG 上贴纸的循环漂浮/呼吸/钟摆直接挂在图上，不必进动画组。3 张以上同框连看可标 **轮播**（每块 3–6 张），见 [slideshow.md](references/components/slideshow.md)。要左右滑一条自由画布（全景、时间轴、路线、横排场景）可标 **横向滑动展现**，见 [horizontal-scroll.md](references/components/horizontal-scroll.md)。对照 / 日夜 / 真假用 **点击切换**（两层都是 svg）；图上多个可点细节用 **点击弹窗**（多组热点）。这些交互都可以重复，也可以在同一篇里混用，见 [click-switch.md](references/components/click-switch.md)、[click-popup.md](references/components/click-popup.md)。没有理由就不要加交互。
+若某拍加点动效更好，标明插入辅助画布（autoplay 或点击），插在哪一拍旁边。动画组按节拍使用，一篇不限块数；点击 appear 也可以重复。没有合适的点就 0 块。图文 SVG 上贴纸的循环漂浮/呼吸/钟摆直接挂在图上，不必进动画组。3 张以上在同一位置逐张播放可标 **轮播**（每块 3–6 张），见 [slideshow.md](references/components/slideshow.md)。要左右滑一条自由画布（全景、时间轴、路线、横排场景）可标 **横向滑动展现**，见 [horizontal-scroll.md](references/components/horizontal-scroll.md)。对照 / 日夜 / 真假用 **点击切换**（两层都是 svg）；图上多个可点细节用 **点击弹窗**（多组热点）。这些交互都可以重复，也可以在同一篇里混用，见 [click-switch.md](references/components/click-switch.md)、[click-popup.md](references/components/click-popup.md)。没有理由就不要加交互。
 
 图片槽位先按角色列出（场景、透明贴纸、若有则循环背景）。具体哪一张图等素材池返回后再定。
 
 向用户展示大纲和 tag，要改就改完再往下。「直接开始 / 你定」可跳过本次等待。
 
 ### Step 3 · 配图
+
+有分栏先读 [分栏](references/components/columns.md)，按格子实际宽高分配素材，缺图就减少格数。
 
 读 [references/assets.md](references/assets.md)。
 
@@ -108,6 +114,8 @@ python3 "$SKILL_DIR/scripts/pick_theme.py" --theme neo-chinese --grammar 叙事�
 
 ### Step 4 · 写 HTML
 
+需要边框读 [区块边框](references/components/section-border.md)，需要分栏读 [分栏](references/components/columns.md)。先核对服务支持与主题约束，再决定用原生或富文本写法。
+
 **每轮必读** [references/dialect.md](references/dialect.md)。流式块读 [references/components/richtext.md](references/components/richtext.md)。有图文 SVG 再读 [image-svg.md](references/components/image-svg.md)。有轮播再读 [slideshow.md](references/components/slideshow.md)。有横向滑动再读 [horizontal-scroll.md](references/components/horizontal-scroll.md)。有切换再读 [click-switch.md](references/components/click-switch.md)。有弹窗再读 [click-popup.md](references/components/click-popup.md)。有普通辅助 `<svg>` 再读 [svg.md](references/components/svg.md) 与 [animation-group.md](references/components/animation-group.md)。
 
 组件文档里若仍写「对照图生图 / 同场景图生图」，以本技能 [assets.md](references/assets.md) 为准，不要据此生图。
@@ -119,6 +127,8 @@ python3 "$SKILL_DIR/scripts/pick_theme.py" --theme neo-chinese --grammar 叙事�
 写入 `{taskDir}/work.html`。
 
 ### Step 5 · 结构摘要 ⏸️
+
+有布局组合时，补充边框位置、分栏预设、图片顺序与间距，说明是否使用兼容写法。核对格数、裁切、窄栏可读性及元素总数。
 
 展示：主题、语法、节拍、所用 tag、素材来源与占位回退、若有图文 SVG 则 **几块、哪种构图、几张贴纸**、**几块辅助画布 / 几个动画组（autoplay 还是点击）**、若有轮播则 **几块、每块张数与 `data-effect`**、若有横向滑动则 **几块、前层还是后层、视口高与画布宽**、若有切换或弹窗则 **各几块**（弹窗写每块几组热点，并标明会员）。
 **等用户确认后再发布**。用户说「直接发布」可跳过。
@@ -150,12 +160,15 @@ python3 "$SKILL_DIR/scripts/publish.py" \
 - **不是 admin 接口**；403 更可能是未订阅。
 - **402**：作品容量达上限。
 - **404（修改）**：workId 错、非所有者、或已发布。
+- **布局校验**：分栏只接收与预设格数相符的 image 或普通 svg，核对预设、间距、格子圆角和成对闭合。边框检查颜色、线型与非负线宽。
 - **400**：对照 dialect：根 section、richText 非空、slideshow 张数与 height、clickSwitch 两层 svg、clickPopup 必须是 svg 且含组+底图、横向滑动的宽画布必须是横向 scroller 的唯一子节点且 `data-max-width="none"`、宽画布宽度 > 390 且 ≤ 1560、画布标签只在 svg 内、`<image>` 成对闭合、animationGroup 不能当 section 子节点、512KB / 300 元素。
 - 素材接口失败时停止取图，不猜 key，不改拉全库。
 
 ## 参考资料
 
 - [流式方言速查](references/dialect.md)（每轮必读）
+- [版式组合与兼容写法](references/layout-combinations.md)、[区块边框](references/components/section-border.md)、[分栏](references/components/columns.md)
+- 新例：[描边公告](examples/border-card.html)、[双栏对照](examples/paired-views.html)、[主次拼图](examples/split-gallery.html)、[宫格](examples/grid-gallery.html)、[杂志组合](examples/magazine-flow.html)、[新旧混排](examples/mixed-layout.html)
 - [richtext 组件](references/components/richtext.md)
 - [图文 SVG](references/components/image-svg.md)
 - [轮播](references/components/slideshow.md)

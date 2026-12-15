@@ -57,6 +57,7 @@
 | --- | --- |
 | 两面互切、日夜、真假、改造前后 | **本组件** |
 | 图上多个热点弹层 | [click-popup.md](click-popup.md) |
-| 3 张以上同框连看 | [slideshow.md](slideshow.md) |
+| 多图同时展示，比较构图或细节 | [静态分栏](columns.md) |
+| 3 张以上在同一位置逐张播放 | [slideshow.md](slideshow.md) |
 | 左右滑一条自由画布 | [horizontal-scroll.md](horizontal-scroll.md) |
 | 入场点缀 | 矮 `<svg>` + 动画组 |

@@ -13,7 +13,7 @@
 
 ## 入库会丢掉的样式
 
-清洗会丢掉的只有 `position`、`float`（见 [richtext.md](components/richtext.md)）。本配额另外不写 `backdrop-filter`、`transform`、`font-family`、`text-shadow`。毛玻璃改半透明底；胶带仍可用 `inline-block` 色条；衬线/等宽用字号与字距表达。分栏用 flex。
+清洗会丢掉的只有 `position`、`float`（见 [richtext.md](components/richtext.md)）。本配额另外不写 `backdrop-filter`、`transform`、`font-family`、`text-shadow`。毛玻璃改半透明底；胶带仍可用 `inline-block` 色条；衬线/等宽用字号与字距表达。富文本内部的分栏用 flex。原生图片分栏独立于富文本。
 
 ## 标题
 
@@ -26,6 +26,9 @@
 
 - 一篇 1 种分割语言：细线 **或** 色条 **或** 留白，三选一，全篇重复它。
 - 一篇 1 种卡片圆角 + 1 种描边（或无描边）。阴影有就全篇同一条。
+
+- 边框与格子遵循当前主题的组合建议。不要给外框和正文重复描边。格子圆角与外框圆角分别设置，贴边拼图可仅保留外圆角。左右边框会缩小可用宽度。
+- 小屏检查 320 与 390 宽两种情况。相邻窄栏不塞长句。主图人物、图中文字被裁时换图、换布局或使用 contain。
 
 ## 间距与字
 

@@ -23,6 +23,8 @@
 | 根 `<section>` | 作品 section | `data-name`；`data-background` 用主题纸色，不要 `#FFFFFF` / `#000` |
 | `<section data-type="richText">` | 流式富文本 | innerHTML 即正文，见 [richtext.md](components/richtext.md) |
 | `<section data-type="slideshow">` | 轮播图集 | 子节点仅 `<img>`。见 [slideshow.md](components/slideshow.md) |
+| 普通嵌套 section | 纵向组合 | 可用 data-border-width、data-border-color、data-border-style，见 [边框](components/section-border.md) |
+| `<section data-type="columns">` | 原生分栏 | 必填 data-preset，直接放对应数量的 image 或普通 svg，见 [分栏](components/columns.md) |
 | 横向滑动外壳 | 横向滑动展现 | 垂直 section 内：可选 `overlay`，然后唯一的横向 `scroller`，其内唯一宽画布。见 [horizontal-scroll.md](components/horizontal-scroll.md) |
 | `<section data-type="clickSwitch">` | 点击切换 | 恰好 2 层 svg。见 [click-switch.md](components/click-switch.md) |
 | `<svg data-type="clickPopup">` | 点击弹窗 | frame；底图 + 多组热点。见 [click-popup.md](components/click-popup.md) |
@@ -32,7 +34,8 @@
 - 一个节拍一块 richtext；画布、图文 SVG、轮播、横向滑动或点击交互插在相关节拍旁，不要把整节改成画布。图文 SVG / 轮播 / 横向滑动的图注仍用下一块 richtext。
 - `<svg data-type="clickPopup">` 按 [click-popup.md](components/click-popup.md) 写，不要当成辅助画布。
 - 块间距写在块内 padding/margin（根 autoLayout spacing 为 0）。
-- 画布里的 `text` / `rect` / `image` / `foreignObject` / `g` **必须在 `<svg>` 内**，直接放进 section 会 400。
+- 原生边框和 columns 只在已部署新转换器时使用，否则读 [兼容写法](layout-combinations.md)。分栏格子允许直接放成对闭合的 `<image>`。分栏内每个辅助行列也计入元素数。
+- 除上述分栏图片外，画布里的 `text` / `rect` / `image` / `foreignObject` / `g` **必须在 `<svg>` 内**，直接放进 section 会 400。
 - 整段 ≤ 512KB、元素 ≤ 300（画布内每个子元素都计数）。
 - **禁止** `<!-- 注释 -->`。流式块内禁 `class` / `id` / `<style>` / JS。
 

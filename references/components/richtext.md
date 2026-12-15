@@ -18,6 +18,10 @@
 
 `color`、`background` / `background-color`、`background-image`（https 或 CSS 渐变）、`linear-gradient()` / `radial-gradient()`、`border` / `border-radius`、`padding` / `margin`、`font-size` / `font-weight` / `line-height` / `letter-spacing`、`text-align`、`display:flex`、`display:inline-block`、`box-shadow`、`width` / `max-width`、`overflow`、`text-decoration`。
 
+## 与原生布局组合
+
+此处 flex 规则只约束富文本内部。原生 [分栏](columns.md) 与 richText 并列，或由普通 [描边区块](section-border.md) 一起包裹。不要把原生结构写进富文本 innerHTML。旧环境继续用 [兼容写法](../layout-combinations.md)。
+
 ## 图片
 
 ```html

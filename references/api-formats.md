@@ -2,6 +2,8 @@
 
 用户接口。HTML 方言见 [dialect.md](dialect.md)。
 
+1.5 的原生布局沿用现有 POST / PUT 请求体。先部署支持新方言的转换器，再启用原生布局。未确认时沿用 [兼容写法](layout-combinations.md)。dry-run 只检查请求构造，无法证明服务支持。
+
 ## 鉴权
 
 | Header | 来源 | 说明 |

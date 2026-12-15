@@ -63,6 +63,8 @@ OSS：`$SKILL_DIR/scripts/build_oss_src.py`，规则见 [oss-process.md](oss-pro
 
 图文 SVG：每块 1–2 张主图（`role=scene`，`cover`，画布占位像素）+ 1–3 张贴纸（`role=transparent`，`contain`，显示边长 48–72）。一篇最多 7 块，见 [image-svg.md](components/image-svg.md)。
 
+静态分栏：按 [格子顺序与尺寸](components/columns.md) 逐格建槽。图片每格一条，role=scene，usedBy 指向分栏 data-name，用槽位 ID 区分格序，cropMode 跟随 data-fit。画布格按画布内实际用图建槽。同组先挑不同素材，不足先缩小预设，不擅自换 tag。退回 flex 或单图时同步改槽位与大纲。
+
 轮播图集：每张 slide 一条，`role=scene`，`usedBy` 指向该块 `data-name`，全部同一 `cropMode`（默认 `cover`），`width/height` 用视口像素（如 390×520）。见 [slideshow.md](components/slideshow.md)。
 
 横向滑动：固定层与宽画布里的每张图各一条，`role=scene`，`usedBy` 指向对应 `data-name`。宽画布横幅用画布占位像素。见 [horizontal-scroll.md](components/horizontal-scroll.md)。

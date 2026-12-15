@@ -69,7 +69,8 @@
 | --- | --- |
 | 一张图 + 图注 | richtext `<img>` |
 | 章节主图要插画感 | [image-svg.md](image-svg.md) |
-| 3 张以上同框连看 | **本组件** |
+| 多图同时展示，比较构图或细节 | [静态分栏](columns.md) |
+| 3 张以上在同一位置逐张播放 | **本组件** |
 | 左右滑一条自由画布 | [horizontal-scroll.md](horizontal-scroll.md) |
 | 入场动效 / 图上压字 | 矮 `<svg>` + 动画组 |
 | 两面互切 | [click-switch.md](click-switch.md) |
