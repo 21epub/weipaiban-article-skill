@@ -9,6 +9,7 @@
 | ID | 名 | 主色 | 辅色 | 建议语法 | 适配 |
 | --- | --- | --- | --- | --- | --- |
 | `vibrant-orange` | 活力橙 | `#F7623A` | `#FFDA68` | 章节流、叙事流 | 校运会、球赛、马拉松、团建、亲子闯关、技能大赛、成果展示 |
+| `deep-sea-wire` | [深海快讯](theme-deep-sea-wire.md) | `#2465C5` | `#18B7BC` | 章节流、叙事流 | 科技新闻、科技资讯、行业快讯、新品发布、科技周报 |
 | `moyu-green` | 摸鱼绿 | `#059669` | `#EAB308` | 章节流、卡片流 | 教育、科技、节气、开学季、报告、环保 |
 | `red-white` | 红白 | `#DC2626` | `#991B1B` | 章节流、叙事流 | 党政、建党节、春节、人物、报告、邀请函 |
 | `graphite-minimal` | 石墨极简 | `#52525B` | `#F97316` | 章节流、对照流 | 科技、金融、招聘、会议、媒体、报告 |
@@ -33,7 +34,7 @@
 
 选择：用户指定 > `--recommend` 打分（类目 / 关键词 / 语法 / 避开项 / 最近用过）> 用户确认或「用推荐」。
 
-同类目分界：器物国风 → `neo-chinese`；散文禅意 → `zen-whitespace`；商务科技 → `graphite-minimal`；产品轻卡 → `glassmorphism`；AI/电竞 → `cyber-dark`；杂志长文 → `editorial-serif`；内刊温度 → `olive-journal`；手感游记 → `collage-journal`；硬切割年报 → `swiss-minimal`；像素界面 → `pixel-live`；水色随笔 → `wash-blue`；染织工艺 → `indigo-stitch`；报纸栏线 → `newsprint`；亲子绘本 → `storybook`；校园活页 → `campus-board`；零装饰拆解长文 → `red-marker`；科技感拆解/教程长文 → `blue-marker`；冷调金句评论 → `tech-blue`。
+同类目分界：器物国风 → `neo-chinese`；散文禅意 → `zen-whitespace`；商务科技 → `graphite-minimal`；产品轻卡 → `glassmorphism`；AI/电竞 → `cyber-dark`；杂志长文 → `editorial-serif`；内刊温度 → `olive-journal`；手感游记 → `collage-journal`；硬切割年报 → `swiss-minimal`；像素界面 → `pixel-live`；水色随笔 → `wash-blue`；染织工艺 → `indigo-stitch`；报纸栏线 → `newsprint`；亲子绘本 → `storybook`；校园活页 → `campus-board`；零装饰拆解长文 → `red-marker`；科技感拆解/教程长文 → `blue-marker`；科技新闻与发布速报 → `deep-sea-wire`；冷调金句评论 → `tech-blue`。
 
 ## 风格族谱
 
@@ -61,5 +62,6 @@
 ├── 青春校园      → 活页虚线 / 黑板青编号
 ├── 红标简编      → 正红编号 / 留白分层
 ├── 蓝标简编      → 电光蓝编号 / 渐变短线分层
+├── 深海快讯      → 冰蓝底标题 / 双侧信号短线 / 蓝灰细框
 └── 科技蓝简报    → 科技蓝编号 / 通栏细线
 ```
